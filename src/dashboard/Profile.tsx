@@ -18,9 +18,7 @@ export default function Profile() {
 
   if (!user) return <PageLoader />
 
-  const name = user.user_metadata.name || 'Farmer'
-  const crop = user.user_metadata.crop
-
+  
   return (
     <main className="mx-auto flex flex-1 w-full max-w-[390px] flex-col bg-[#eef5e4] text-left leading-[1.35] text-[#132a1a]">
       

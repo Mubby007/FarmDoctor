@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { PageLoader } from '../auth/Loader'
@@ -9,8 +9,7 @@ const button = 'flex h-12 flex-1 items-center justify-center rounded-2xl text-[1
 
 export default function Home() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
-  const [loggingOut, setLoggingOut] = useState(false)
-  const navigate = useNavigate()
+ 
 
 
   useEffect(() => {
@@ -19,24 +18,10 @@ export default function Home() {
 
   if (session === undefined) return <PageLoader />
 
-async function handleLogout() {
-  setLoggingOut(true)
-  const { error } = await supabase.auth.signOut()
 
-  if (error) {
-    alert(error.message)
-    setLoggingOut(false)
-    return
-  }
-
-  navigate('/login', { replace: true })
-}
-  if (session === null) return <Navigate to="/login" replace />
-
-  const name = session.user.user_metadata.name || 'Farmer'
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[390px] flex-col bg-[#eef5e4] text-left leading-[1.35] text-[#132a1a]">
+    <main className="mx-auto flex flex-1 w-full max-w-[390px] flex-col bg-[#eef5e4] text-left leading-[1.35] text-[#132a1a]">
       <link rel="stylesheet" precedence="default"
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" />
 
