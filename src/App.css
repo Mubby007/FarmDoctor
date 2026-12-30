@@ -1,0 +1,13 @@
+@reference "tailwindcss";
+
+.page { @apply min-h-screen bg-[#eef5e4] text-[#132a1a]; }
+.container-sm { @apply mx-auto max-w-[390px]; }
+.page-header { @apply rounded-b-[32px] bg-[#14532d] px-5 pt-9 pb-[26px] text-white; }
+.title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; @apply text-[30px] font-extrabold text-white; }
+.form { @apply flex flex-col gap-3.5 px-4  text-start py-[18px]; }
+.field { @apply flex flex-col gap-1 text-sm font-semibold; }
+.input { @apply h-12 rounded-[14px] border border-[#9bb58f] bg-white px-3.5 text-base font-normal; }
+.btn { @apply flex min-h-[50px] items-center justify-center rounded-2xl text-base font-semibold cursor-pointer; }
+.btn-green { @apply bg-[#14532d] text-white; }
+.btn-yellow { @apply bg-[#ffc531] text-[#132a1a]; }
+.btn-plain { @apply text-[#14532d]; }
